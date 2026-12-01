@@ -49,7 +49,7 @@ jobs:
       - run: pytest -m "not browser" --cov --cov-report= --cov-fail-under=0
         env:
           COVERAGE_FILE: .coverage.test-${{ matrix.os }}-${{ matrix.python-version }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.13'
         with:
           name: coverage-test
@@ -86,7 +86,7 @@ jobs:
       - run: pytest -m browser --cov --cov-report= --cov-fail-under=0
         env:
           COVERAGE_FILE: .coverage.browser
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage-browser
           path: .coverage.browser
@@ -101,7 +101,7 @@ jobs:
           # The demo has problems on purpose: 1 is expected, anything else is not.
           test "$code" -eq 1
           ramplint "$RUNNER_TEMP/a11y/index.html" "$RUNNER_TEMP"/a11y/pages/*.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: demo-report
